@@ -1,0 +1,68 @@
+import type { Product } from '../types';
+
+export const products: Product[] = [
+  {
+    id: 'aud-001',
+    name: 'Audífonos Bluetooth Pulse',
+    description: 'Audífonos inalámbricos con 20 horas de batería.',
+    category: 'audio',
+    price: 19.99,
+    stock: 40,
+  },
+  {
+    id: 'acc-014',
+    name: 'Cable USB-C trenzado 1 m',
+    description: 'Cable de carga y datos con malla de nailon.',
+    category: 'accesorios',
+    price: 4.35,
+    stock: 200,
+  },
+  {
+    id: 'acc-021',
+    name: 'Soporte plegable para laptop',
+    description: 'Soporte de aluminio con tres alturas.',
+    category: 'accesorios',
+    price: 34.9,
+    stock: 35,
+  },
+  {
+    id: 'hog-007',
+    name: 'Lámpara de escritorio Lumi',
+    description: 'Lámpara LED con regulador de intensidad.',
+    category: 'hogar',
+    price: 58.5,
+    stock: 18,
+  },
+  {
+    id: 'hog-012',
+    name: 'Termo de acero 750 ml',
+    description: 'Mantiene la temperatura por 12 horas.',
+    category: 'hogar',
+    price: 27.45,
+    stock: 60,
+  },
+  {
+    id: 'ofi-003',
+    name: 'Cuaderno de tapa dura A5',
+    description: 'Cien hojas de papel reciclado.',
+    category: 'oficina',
+    price: 8.2,
+    stock: 150,
+  },
+  {
+    id: 'ofi-009',
+    name: 'Mouse ergonómico inalámbrico',
+    description: 'Seis botones y receptor USB.',
+    category: 'oficina',
+    price: 46.75,
+    stock: 25,
+  },
+  {
+    id: 'aud-004',
+    name: 'Parlante portátil Roca',
+    description: 'Resistente al agua, 10 horas de música.',
+    category: 'audio',
+    price: 89.9,
+    stock: 12,
+  },
+];
