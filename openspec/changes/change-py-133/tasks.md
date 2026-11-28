@@ -1,6 +1,6 @@
 ## 1. Asignación de descuentos
 
-- [ ] 1.1 Ajustar `allocateLineDiscounts` en `src/pricing/discount.ts` para repartir en céntimos el descuento agregado de `orderDiscount` entre las líneas proporcionalmente a su importe bruto, asignando a la última línea el residuo; conservar la elegibilidad y los importes agregados actuales, y devolver cero por línea sin cupón o con cupón no elegible. Añadir pruebas unitarias en `tests/discount.test.ts` que cubran porcentajes y monto fijo, y comprueben que las asignaciones suman exactamente el descuento del pedido a dos decimales; `npm test`, `npm run build` y `npm run lint` pasan.
+- [x] 1.1 Ajustar `allocateLineDiscounts` en `src/pricing/discount.ts` para repartir en céntimos el descuento agregado de `orderDiscount` entre las líneas proporcionalmente a su importe bruto, asignando a la última línea el residuo; conservar la elegibilidad y los importes agregados actuales, y devolver cero por línea sin cupón o con cupón no elegible. Añadir pruebas unitarias en `tests/discount.test.ts` que cubran porcentajes y monto fijo, y comprueben que las asignaciones suman exactamente el descuento del pedido a dos decimales; `npm test`, `npm run build` y `npm run lint` pasan.
 
 ## 2. Conciliación de impuestos y pedido
 

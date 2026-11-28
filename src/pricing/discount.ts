@@ -17,16 +17,14 @@ export function allocateLineDiscounts(coupon: Coupon | null, lines: PricedLine[]
   const subtotal = sumMoney(lines.map((line) => line.gross));
   if (!coupon || !isCouponEligible(coupon, subtotal)) return lines.map(() => 0);
 
-  if (coupon.kind === 'percent') {
-    return lines.map((line) => roundMoney((line.gross * coupon.value) / 100));
-  }
-
-  const total = Math.min(coupon.value, subtotal);
-  let remaining = total;
+  const totalCents = Math.round(orderDiscount(coupon, subtotal) * 100);
+  const subtotalCents = Math.round(subtotal * 100);
+  let remainingCents = totalCents;
   return lines.map((line, index) => {
-    if (index === lines.length - 1) return roundMoney(remaining);
-    const share = roundMoney((total * line.gross) / subtotal);
-    remaining -= share;
-    return share;
+    if (index === lines.length - 1) return remainingCents / 100;
+    const lineCents = Math.round(line.gross * 100);
+    const shareCents = Math.round((totalCents * lineCents) / subtotalCents);
+    remainingCents -= shareCents;
+    return shareCents / 100;
   });
 }
