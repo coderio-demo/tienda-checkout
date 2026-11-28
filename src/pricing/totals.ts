@@ -1,15 +1,17 @@
 import type { CartTotals, Coupon, PricedLine } from '../types';
-import { orderDiscount } from './discount';
+import { buildOrderLines, sumOrderLines } from './orderLines';
 import { roundMoney, sumMoney } from './money';
 import { shippingFor } from './shipping';
-import { taxableAmount, taxFor } from './tax';
 
 export function summarizeCart(lines: PricedLine[], coupon: Coupon | null): CartTotals {
   const subtotal = sumMoney(lines.map((line) => line.gross));
-  const discount = orderDiscount(coupon, subtotal);
-  const taxableBase = taxableAmount(coupon, subtotal, discount);
-  const tax = taxFor(taxableBase);
+  const orderLines = buildOrderLines(lines, coupon);
+  const discount = sumMoney(orderLines.map((line) => line.discount));
+  const taxableBase = sumMoney(
+    orderLines.map((line) => (coupon?.funding === 'brand' ? line.gross : line.net)),
+  );
+  const tax = sumMoney(orderLines.map((line) => line.tax));
   const shipping = shippingFor(subtotal);
-  const total = roundMoney(subtotal - discount + tax + shipping);
+  const total = roundMoney(sumOrderLines(orderLines) + shipping);
   return { subtotal, discount, taxableBase, tax, shipping, total };
 }
