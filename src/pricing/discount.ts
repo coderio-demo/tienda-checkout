@@ -19,12 +19,35 @@ export function allocateLineDiscounts(coupon: Coupon | null, lines: PricedLine[]
 
   const totalCents = Math.round(orderDiscount(coupon, subtotal) * 100);
   const subtotalCents = Math.round(subtotal * 100);
-  let remainingCents = totalCents;
-  return lines.map((line, index) => {
-    if (index === lines.length - 1) return remainingCents / 100;
-    const lineCents = Math.round(line.gross * 100);
-    const shareCents = Math.round((totalCents * lineCents) / subtotalCents);
-    remainingCents -= shareCents;
-    return shareCents / 100;
+  if (totalCents === 0 || subtotalCents === 0) return lines.map(() => 0);
+
+  const lineCents = lines.map((line) => Math.round(line.gross * 100));
+  const shares = lineCents.map((grossCents) => {
+    const exactShare = (totalCents * grossCents) / subtotalCents;
+    const cents = Math.floor(exactShare);
+    return { cents, remainder: exactShare - cents };
   });
+  const allocations = shares.map((share) => share.cents);
+  const lastIndex = allocations.length - 1;
+  let lastCents = totalCents - allocations.slice(0, lastIndex).reduce((sum, cents) => sum + cents, 0);
+
+  if (lastCents > lineCents[lastIndex]) {
+    let excessCents = lastCents - lineCents[lastIndex];
+    const earlierLines = shares
+      .slice(0, lastIndex)
+      .map((share, index) => ({ index, remainder: share.remainder }))
+      .sort((a, b) => b.remainder - a.remainder);
+
+    for (const { index } of earlierLines) {
+      if (excessCents === 0) break;
+      if (allocations[index] < lineCents[index]) {
+        allocations[index] += 1;
+        excessCents -= 1;
+      }
+    }
+    lastCents = totalCents - allocations.slice(0, lastIndex).reduce((sum, cents) => sum + cents, 0);
+  }
+
+  allocations[lastIndex] = lastCents;
+  return allocations.map((cents) => cents / 100);
 }

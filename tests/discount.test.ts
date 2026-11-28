@@ -46,4 +46,20 @@ describe('discount', () => {
     expect(parts.reduce((acc, v) => acc + v, 0)).toBeCloseTo(10, 10);
     expect(sumMoney(parts)).toBe(orderDiscount(fixed, 130));
   });
+
+  it('assigns a fixed-discount rounding remainder to the last line', () => {
+    const parts = allocateLineDiscounts(fixed, [line('a', 33.33), line('b', 33.34), line('c', 33.33)]);
+
+    expect(parts).toEqual([3.33, 3.33, 3.34]);
+    expect(sumMoney(parts)).toBe(orderDiscount(fixed, 100));
+  });
+
+  it('keeps the last-line remainder within a small line gross', () => {
+    const lines = [line('a', 33.26), line('b', 33.26), line('c', 33.47), line('d', 0.01)];
+    const parts = allocateLineDiscounts(fixed, lines);
+
+    expect(parts).toEqual([3.32, 3.32, 3.35, 0.01]);
+    expect(parts.every((part, index) => part >= 0 && part <= lines[index].gross)).toBe(true);
+    expect(sumMoney(parts)).toBe(orderDiscount(fixed, 100));
+  });
 });
